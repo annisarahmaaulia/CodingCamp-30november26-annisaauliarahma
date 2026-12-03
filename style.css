@@ -1,18 +1,20 @@
+@import url('https://googleapis.com');
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 body {
   min-height: 100vh;
-  background: linear-gradient(135deg, #c3c8ea 0%, #9fa7d8 100%);
+  background: linear-gradient(135deg, #d8e2dc 0%, #a3b18a 100%);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 32px 20px;
-  color: #2b2d42;
+  color: #1f2d27;
 }
 
 .dashboard {
@@ -30,23 +32,26 @@ body {
 }
 
 .clock {
-  font-size: 3.1rem;
-  font-weight: 500;
-  color: #2b2d42;
-  letter-spacing: 0.5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3rem;
+  font-weight: 600;
+  color: #1b3022;
+  letter-spacing: -1px;
 }
 
 .date {
   font-size: 0.9rem;
-  color: #4f5473;
-  margin-top: 2px;
+  font-weight: 500;
+  color: #3a5a40;
+  margin-top: 4px;
   margin-bottom: 14px;
 }
 
 .greeting {
   font-size: 1.55rem;
-  font-weight: 500;
-  color: #2b2d42;
+  font-weight: 700;
+  color: #1b3022;
+  letter-spacing: -0.3px;
 }
 
 /* Layout Grid Tengah */
@@ -56,20 +61,20 @@ body {
   gap: 20px;
 }
 
-/* Kartu Putih Keabu-abuan */
+/* Kartu Putih Gading */
 .card {
-  background-color: #f4f5fa;
-  border-radius: 14px;
+  background-color: #f8faf9;
+  border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 8px 24px rgba(38, 42, 74, 0.08);
+  box-shadow: 0 8px 24px rgba(27, 48, 34, 0.08);
   display: flex;
   flex-direction: column;
 }
 
 .card-title {
   font-size: 1.05rem;
-  font-weight: 600;
-  color: #2b2d42;
+  font-weight: 700;
+  color: #1b3022;
   margin-bottom: 18px;
   text-align: left;
 }
@@ -85,11 +90,12 @@ body {
 }
 
 .timer-display {
-  font-size: 3.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3.1rem;
   font-weight: 600;
-  color: #454d7a;
+  color: #344e41;
   margin-bottom: 22px;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
 }
 
 .timer-buttons {
@@ -100,10 +106,10 @@ body {
 /* Tombol */
 .btn {
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 8px 16px;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: filter 0.15s ease, transform 0.1s ease;
 }
@@ -117,42 +123,42 @@ body {
 }
 
 .btn-primary {
-  background-color: #848ed1;
+  background-color: #3a5a40;
   color: #ffffff;
 }
 
 .btn-secondary {
-  background-color: #e4e6f2;
-  color: #4a4e69;
+  background-color: #e3ebe6;
+  color: #2f4838;
 }
 
 .btn-done {
-  background-color: #84b082;
+  background-color: #588157;
   color: #ffffff;
   padding: 5px 12px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 .btn-delete {
-  background-color: #d97b7b;
+  background-color: #d66853;
   color: #ffffff;
   padding: 5px 12px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 /* Form Input */
 input[type="text"] {
-  border: 1px solid #d8dcf0;
+  border: 1px solid #cedad3;
   background-color: #ffffff;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 8px 12px;
   font-size: 0.85rem;
-  color: #2b2d42;
+  color: #1f2d27;
   outline: none;
 }
 
 input[type="text"]:focus {
-  border-color: #848ed1;
+  border-color: #3a5a40;
 }
 
 /* Tasks */
@@ -178,8 +184,9 @@ input[type="text"]:focus {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 10px;
-  border-bottom: 1px solid #e7e9f4;
+  border-bottom: 1px solid #e5ede8;
   font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .task-item:last-child {
@@ -189,7 +196,7 @@ input[type="text"]:focus {
 
 .task-text.completed {
   text-decoration: line-through;
-  color: #8f94b2;
+  color: #84998e;
 }
 
 .task-actions {
@@ -223,18 +230,18 @@ input[type="text"]:focus {
 
 .link-btn {
   display: inline-block;
-  background-color: #848ed1;
+  background-color: #588157;
   color: #ffffff;
   text-decoration: none;
   padding: 10px 26px;
   border-radius: 8px;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   transition: background-color 0.2s ease;
 }
 
 .link-btn:hover {
-  background-color: #727dc4;
+  background-color: #3a5a40;
 }
 
 .link-remove {
@@ -245,7 +252,7 @@ input[type="text"]:focus {
   height: 18px;
   border: none;
   border-radius: 50%;
-  background-color: #d97b7b;
+  background-color: #d66853;
   color: #ffffff;
   font-size: 11px;
   line-height: 1;
