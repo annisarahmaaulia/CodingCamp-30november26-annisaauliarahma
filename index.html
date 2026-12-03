@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="dashboard">
+    <!-- Header Jam & Sapaan -->
+    <header class="header">
+      <h1 class="clock" id="clock">10:45:22</h1>
+      <p class="date" id="date">Tuesday, January 27, 2026</p>
+      <h2 class="greeting" id="greeting">Good Morning</h2>
+    </header>
+
+    <!-- Baris Tengah: Focus Timer & Tasks -->
+    <section class="grid-two">
+      <!-- Kartu Focus Timer -->
+      <div class="card">
+        <h3 class="card-title">Focus Timer</h3>
+        <div class="timer-body">
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="timer-buttons">
+            <button type="button" class="btn btn-primary" id="start-btn">Start</button>
+            <button type="button" class="btn btn-secondary" id="stop-btn">Stop</button>
+            <button type="button" class="btn btn-secondary" id="reset-btn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Tasks -->
+      <div class="card">
+        <h3 class="card-title">Tasks</h3>
+        <form class="task-form" id="task-form">
+          <input type="text" id="task-input" placeholder="Add a new task..." autocomplete="off">
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+        <ul class="task-list" id="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- Baris Bawah: Quick Links -->
+    <section class="card">
+      <h3 class="card-title">Quick Links</h3>
+      <form class="link-form" id="link-form">
+        <input type="text" id="link-name" placeholder="Link name" autocomplete="off">
+        <input type="text" id="link-url" placeholder="URL" autocomplete="off">
+        <button type="submit" class="btn btn-primary">Add Link</button>
+      </form>
+      <div class="links-container" id="links-container"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
