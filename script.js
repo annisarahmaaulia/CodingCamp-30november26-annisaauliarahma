@@ -1,4 +1,23 @@
-// ================= JAM, TANGGAL & SAPAAN =================
+// ================= CHALLENGE 1: LIGHT / DARK MODE =================
+const themeToggleBtn = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('dashboard_theme');
+
+if (savedTheme === 'dark') {
+  document.body.classList.add('dark-mode');
+  themeToggleBtn.textContent = '☀️ Light Mode';
+}
+
+themeToggleBtn.addEventListener('click', function () {
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  themeToggleBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+  localStorage.setItem('dashboard_theme', isDark ? 'dark' : 'light');
+});
+
+// ================= GREETING + CHALLENGE 2: CUSTOM NAME =================
+let userName = localStorage.getItem('dashboard_username') || 'Annisa';
+const editNameBtn = document.getElementById('edit-name-btn');
+
 function updateDateTime() {
   const now = new Date();
 
@@ -17,13 +36,24 @@ function updateDateTime() {
   } else if (hour >= 18 || hour < 4) {
     greeting = 'Good Evening';
   }
-  document.getElementById('greeting').textContent = greeting;
+
+  const displayGreeting = userName ? greeting + ', ' + userName : greeting;
+  document.getElementById('greeting').textContent = displayGreeting;
 }
+
+editNameBtn.addEventListener('click', function () {
+  const newName = prompt('Masukkan nama Anda untuk sapaan:', userName);
+  if (newName !== null) {
+    userName = newName.trim();
+    localStorage.setItem('dashboard_username', userName);
+    updateDateTime();
+  }
+});
 
 setInterval(updateDateTime, 1000);
 updateDateTime();
 
-// ================= FOCUS TIMER =================
+// ================= FOCUS TIMER (25 MINUTES) =================
 let remainingSeconds = 25 * 60;
 let intervalId = null;
 
@@ -64,10 +94,11 @@ resetBtn.addEventListener('click', function () {
   renderTimer();
 });
 
-// ================= TASKS (TERSIPAN OTOMATIS) =================
+// ================= TO-DO LIST (ADD, EDIT, DONE, DELETE + CHALLENGE 3: PREVENT DUPLICATE) =================
 const taskForm = document.getElementById('task-form');
 const taskInput = document.getElementById('task-input');
 const taskList = document.getElementById('task-list');
+const taskError = document.getElementById('task-error');
 
 let tasks = JSON.parse(localStorage.getItem('tasks_data')) || [
   { text: 'Belajar', completed: false },
@@ -89,6 +120,7 @@ function renderTasks() {
     const actions = document.createElement('div');
     actions.className = 'task-actions';
 
+    // Tombol Done / Undo
     const doneBtn = document.createElement('button');
     doneBtn.type = 'button';
     doneBtn.className = 'btn btn-done';
@@ -98,6 +130,29 @@ function renderTasks() {
       renderTasks();
     });
 
+    // Tombol Edit (Wajib MVP)
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'btn btn-edit';
+    editBtn.textContent = 'Edit';
+    editBtn.addEventListener('click', function () {
+      const updatedText = prompt('Edit tugas:', task.text);
+      if (updatedText !== null) {
+        const trimmed = updatedText.trim();
+        if (!trimmed) return;
+        const isDuplicate = tasks.some(function (t, i) {
+          return i !== index && t.text.toLowerCase() === trimmed.toLowerCase();
+        });
+        if (isDuplicate) {
+          alert('Tugas dengan nama yang sama sudah ada!');
+          return;
+        }
+        tasks[index].text = trimmed;
+        renderTasks();
+      }
+    });
+
+    // Tombol Delete
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
     deleteBtn.className = 'btn btn-delete';
@@ -107,7 +162,7 @@ function renderTasks() {
       renderTasks();
     });
 
-    actions.append(doneBtn, deleteBtn);
+    actions.append(doneBtn, editBtn, deleteBtn);
     li.append(span, actions);
     taskList.appendChild(li);
   });
@@ -115,8 +170,19 @@ function renderTasks() {
 
 taskForm.addEventListener('submit', function (e) {
   e.preventDefault();
+  taskError.textContent = '';
   const value = taskInput.value.trim();
   if (!value) return;
+
+  // Challenge 3: Prevent duplicate tasks
+  const isDuplicate = tasks.some(function (t) {
+    return t.text.toLowerCase() === value.toLowerCase();
+  });
+
+  if (isDuplicate) {
+    taskError.textContent = 'Tugas "' + value + '" sudah ada di daftar!';
+    return;
+  }
 
   tasks.push({ text: value, completed: false });
   taskInput.value = '';
@@ -125,7 +191,7 @@ taskForm.addEventListener('submit', function (e) {
 
 renderTasks();
 
-// ================= QUICK LINKS (TERSIMPAN OTOMATIS) =================
+// ================= QUICK LINKS =================
 const linkForm = document.getElementById('link-form');
 const linkNameInput = document.getElementById('link-name');
 const linkUrlInput = document.getElementById('link-url');
