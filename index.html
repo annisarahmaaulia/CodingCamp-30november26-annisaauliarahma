@@ -3,17 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Productivity Dashboard</title>
+  <title>Life Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <main class="dashboard">
+    <!-- Top Bar: Theme Toggle -->
+    <div class="top-bar">
+      <button type="button" class="btn btn-secondary" id="theme-toggle">🌙 Dark Mode</button>
+    </div>
+
     <!-- Header Jam & Sapaan -->
     <header class="header">
       <h1 class="clock" id="clock">10:45:22</h1>
-      <p class="date" id="date">Tuesday, January 27, 2026</p>
-      <h2 class="greeting" id="greeting">Good Morning</h2>
+      <p class="date" id="date">Friday, December 4, 2026</p>
+      <div class="greeting-wrapper">
+        <h2 class="greeting" id="greeting">Good Morning</h2>
+        <button type="button" class="btn-icon" id="edit-name-btn" title="Ubah Nama">✏️</button>
+      </div>
     </header>
 
     <!-- Baris Tengah: Focus Timer & Tasks -->
@@ -38,6 +46,7 @@
           <input type="text" id="task-input" placeholder="Add a new task..." autocomplete="off">
           <button type="submit" class="btn btn-primary">Add</button>
         </form>
+        <p class="error-msg" id="task-error"></p>
         <ul class="task-list" id="task-list"></ul>
       </div>
     </section>
