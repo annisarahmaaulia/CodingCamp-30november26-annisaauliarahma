@@ -199,8 +199,8 @@ const linksContainer = document.getElementById('links-container');
 
 let links = JSON.parse(localStorage.getItem('links_data')) || [
   { name: 'Google', url: 'https://google.com' },
-  { name: 'Gmail', url: 'https://google.com' },
-  { name: 'Calendar', url: 'https://google.com' }
+  { name: 'Gmail', url: 'https://mail.google.com' },
+  { name: 'Calendar', url: 'https://calendar.google.com' }
 ];
 
 function renderLinks() {
